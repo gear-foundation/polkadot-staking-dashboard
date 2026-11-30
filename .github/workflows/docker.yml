@@ -28,10 +28,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
 
       - name: Log in to the github container registry
-        uses: docker/login-action@master
+        uses: docker/login-action@d0b8297dd55199249f38268efae35fcb03f75aab # master
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -47,7 +47,7 @@ jobs:
           fi
 
       - name: Build and push Dashboard image
-        uses: docker/build-push-action@master
+        uses: docker/build-push-action@701ce7f32c417b7cd6138a18eb2da89f834fa296 # master
         with:
           file: Dockerfile
           push: true
@@ -59,14 +59,14 @@ jobs:
 
     steps:
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
+        uses: aws-actions/configure-aws-credentials@67fbcbb121271f7775d2e7715933280b06314838 # v1
         with:
           aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy to k8s
-        uses: sergeyfilyanin/kubectl-aws-eks@master
+        uses: sergeyfilyanin/kubectl-aws-eks@6df8480f6aec298406d2d53558e2a34ac8e9de7d # master
         with:
           args: >
             rollout restart deployment
